@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天気予報</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./favicon_io/favicon.ico">
+</head>
+<body>
+    <div class="weather-container">
+        <div class="header-container">
+            <div class="title-badge">天気予報</div>
+            <h1 class="region-title">福島県 : 中通り</h1>
+        </div>
+
+        <main class="daily-forecast-container">
+            <div class="forecast-card primary-card">
+                <h2 class="day-label">きょう</h2>
+                <p class="date-text" id="today-date">--/--(--)</p>
+                <div class="weather-icon" id="today-icon">─</div>
+                <p class="weather-text" id="today-text">取得中...</p>
+                <p class="temp-text"><span class="temp-min">--°C</span>/<span class="temp-max">--°C</span></p>
+            </div>
+
+            <div class="forecast-card primary-card">
+                <h2 class="day-label">あした</h2>
+                <p class="date-text" id="tomorrow-date">--/--(--)</p>
+                <div class="weather-icon" id="tomorrow-icon">─</div>
+                <p class="weather-text" id="tomorrow-text">取得中...</p>
+                <p class="temp-text"><span class="temp-min" id="tomorrow-min">--°C</span>/<span class="temp-max" id="tomorrow-max">--°C</span></p>
+            </div>
+        </main>
+        <hr class="separator-line">
+        <div id="weekly-forecast" class="weekly-forecast-container">
+        </div>
+        <hr class="separator-line">
+    </div>
+
+    <script src="weather.js"></script>
+</body>
+</html>

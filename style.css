@@ -1,0 +1,221 @@
+/* ==========================================
+   画面全体のレイアウト（16:9の画面中央に最大化）
+   ========================================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f0f0f0; /* 外側の余白背景（お好みの色に） */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* スクロールバーを強制非表示 */
+    font-family: sans-serif;
+}
+
+/* 全体を包むコンテナ（常に16:9を維持して画面いっぱいに広がる） */
+/* vh・vwはビューポート（ブラウザの全表示領域）を基準とした単位、1vhは高さの１％ */
+/* vminはビューポートの幅と高さのうち小さい方の1％、これを使うことで画面サイズに応じた余白調整が可能 */ 
+.weather-container {
+    background-color: #ffffff;
+    box-sizing: border-box;
+    display: flex;  /* フレックスボックスで全体を縦に配置 */
+    flex-direction: column; /* columnで上から下へ配置 */
+    justify-content: space-between; /* 上中下のバランスを均等に配置 */
+
+    /* 16:9の画面に対して常に最大サイズになるように設定 */
+    width: 177.78vh; /*  高さを基準として幅を16:9に合わせる（16/9 * 100vh） */
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 56.25vw; /* 9/16 * 100 */
+
+    /* 内側の余白を画面比率に合わせる */
+    padding: 4vmin; 
+}
+
+/* ==========================================
+   ヘッダー部分（バッジと地域名）
+   ========================================== */
+.header-container {
+    display: flex;  /* 横並びにするためのフレックスボックス */
+    flex-direction: column; /* タイトルと地域名を縦に並べる */
+    justify-content: flex-start; /* 上寄せ */
+    align-items: flex-start;    /* 左寄せ */
+    gap: 1vmin; /* タイトルと地域名の間隔をvminで調整 */
+}
+
+.title-badge {
+    background-color: #4cd964;
+    color: white;
+    padding: 1vmin 3vmin;
+    font-size: 6vmin;
+    border-radius: 0.5vmin;
+    margin: 0;
+}
+
+.region-title {
+    font-size: 6vmin;
+    color: #000000;
+    margin:  10vmin 0 0 0;    /* タイトルと地域名の間隔をvminで調整 */
+    font-weight: bold;
+}
+
+/* ==========================================
+   きょう・あしたエリア（右寄せ・重なり対応）
+   ========================================== */
+.daily-forecast-container {
+    display: flex;
+    gap: 3vmin;
+    justify-content: flex-end;
+    /* ヘッダーの横に滑り込ませるマイナス余白もvminで完全連動 */
+    margin-top: -31vmin; /* 0だと頭がtitleの下部に並んでしまう */
+    margin-bottom: 2vmin;
+    width: 100%;
+}
+
+.primary-card {
+    background-color: #ffffff;
+    flex: 1;
+    max-width: 50vmin;
+    text-align: center;
+    padding: 2vmin;
+    border: 0.35vmin solid #1a4a6e;
+    border-radius: 2vmin;
+    box-shadow: 0 0.5vmin 1vmin rgba(0,0,0,0.1);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+}
+
+/* カード内の文字サイズ連動 */
+.day-label {
+    font-size: 4vmin;
+    margin: 0 0 0.5vmin 0;
+}
+
+.date-text {
+    font-size: 4.5vmin;
+    font-weight: bold;
+    color: #000000; /* デフォルトは黒 */
+    margin: 0 0 0.2vmin 0;
+}
+
+/* ★ 曜日カラー設定を追加（きょう・あした・週間共通） */
+.date-text span.sat,
+.weekly-date span.sat {
+    color: #0033cc; /* 土曜日：青 */
+}
+
+.date-text span.sun,
+.weekly-date span.sun {
+    color: #ff3300; /* 日曜日：赤 */
+}
+
+.weather-text {
+    font-size: 3vmin;
+    line-height: 1.4;
+    margin: 0.2vmin 0;
+    min-height: 5.6vmin;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.temp-text {
+    font-size: 4vmin;
+    font-weight: bold;
+    margin: 0;
+}
+
+.temp-min {
+    color: #0033cc;
+}
+
+.temp-max {
+    color: #ff3300;
+}
+
+/* きょう・あしたのアイコンサイズ連動 */
+.weather-icon img,
+#today-icon img,
+#tomorrow-icon img {
+    width: 24vmin;
+    height: 24vmin;
+    object-fit: contain;
+    margin: 0.2vmin 0;
+    display: block;
+}
+
+/* ==========================================
+   区切り線
+   ========================================== */
+.separator-line {
+    border: none;
+    border-top: 0.3vmin solid #afb0b0;
+    margin: 2vmin 0;
+    width: 100%;
+    clear: both;
+}
+
+/* ==========================================
+   週間天気エリア（下の段）
+   ========================================== */
+.weekly-forecast-container {
+    display: flex;  /* 横並びにするためのフレックスボックス */
+    justify-content: space-between; /* カード間のスペースを均等に */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.weekly-card {
+    flex: 1;
+    text-align: center;
+    padding: 0 0.5vmin;
+    font-size: 3.5vmin;
+    color: #000000;
+    border-left: 0.3vmin solid #9c9c9c;
+}
+
+.weekly-card:first-child {
+    border-left: none;
+}
+
+.weekly-date {
+    font-weight: bold;
+    margin-bottom: 1vmin;
+}
+
+/* 週間天気のアイコンサイズ連動 */
+.weekly-icon {
+    width: 13vmin;
+    height: 13vmin;
+    object-fit: contain;
+    margin: 0.2vmin auto;
+    display: block;
+}
+
+.weekly-weather-text {
+    font-size: 3vmin;
+    margin-top: 0.2vmin;
+    margin-bottom: 1vmin;
+}
+
+.weekly-temp-container {
+    font-weight: bold;
+    font-size: 3vmin;
+}
+
+.weekly-min-temp {
+    color: #0033cc;
+}
+
+.weekly-temp-slash {
+    color: #707070;
+    margin: 0 0.4vmin;
+}
+
+.weekly-max-temp {
+    color: #ff3300;
+}
