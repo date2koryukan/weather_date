@@ -61,6 +61,14 @@ html, body {
     font-weight: bold;
 }
 
+.copyright-text {
+    font-size: 2vmin;
+    justify-content: center;
+    color: #707070;
+    margin-top: 2vmin;
+    margin-left: 11vmin;
+}
+
 /* ==========================================
    きょう・あしたエリア（右寄せ・重なり対応）
    ========================================== */
@@ -69,7 +77,7 @@ html, body {
     gap: 3vmin;
     justify-content: flex-end;
     /* ヘッダーの横に滑り込ませるマイナス余白もvminで完全連動 */
-    margin-top: -31vmin; /* 0だと頭がtitleの下部に並んでしまう */
+    margin-top: -36vmin; /* 0だと頭がtitleの下部に並んでしまう */
     margin-bottom: 2vmin;
     width: 100%;
 }
